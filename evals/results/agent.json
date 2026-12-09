@@ -1,0 +1,215 @@
+{
+  "checks_passed": 27,
+  "checks_total": 28,
+  "scenarios_passing": 8,
+  "scenarios": 9,
+  "rows": [
+    {
+      "id": "season-avoid-manali-july",
+      "checks": {
+        "called check_season": true,
+        "warns about monsoon/July": true,
+        "offers an alternative": true
+      },
+      "tools": [
+        "check_season",
+        "get_destination"
+      ],
+      "llm_calls": 2,
+      "seconds": 3.8,
+      "tokens": {
+        "prompt_tokens": 5092,
+        "completion_tokens": 524
+      },
+      "answer": "**No, July isn't a good time for Manali.** The season check returns \"avoid\" for July, and August is also on the avoid list. Monsoon rains bring landslide and road-closure risk on the mountain roads.\n\n**Better options:**\n- **Leh** is the only alternative the database lists for July. It's in the mountains and drier during monsoon.\n- **Manali itself** is best in **October, November, December and March to June**. December is open right now, and the 4-day trip fits the recommended 3–5 days.\n\nIf you'd like, I can check costs for Manali in one of those months, or look at Leh for July. To estimate cos"
+    },
+    {
+      "id": "cost-goa-group-budget",
+      "checks": {
+        "called estimate_trip_cost": true,
+        "passed travellers=4": true,
+        "passed origin Pune": true,
+        "verdict matches tool": true,
+        "quotes the tool's total": true
+      },
+      "tools": [
+        "check_season",
+        "estimate_trip_cost",
+        "remember_fact",
+        "remember_fact",
+        "remember_fact",
+        "estimate_trip_cost",
+        "remember_fact"
+      ],
+      "llm_calls": 4,
+      "seconds": 8.7,
+      "tokens": {
+        "prompt_tokens": 13158,
+        "completion_tokens": 1664
+      },
+      "answer": "**Goa in December works: it's peak season, so the weather is good.** But mid-range doesn't fit your ₹15,000 each.\n\n**Estimated cost, 4 people, 4 days, from Pune** (per person, including a 10% buffer)\n\n| Tier | Per person | Group total | Within ₹15,000? |\n|---|---|---|---|\n| Budget | ₹11,850 | ₹47,400 | Yes, ₹3,150 left each |\n| Mid-range | ₹25,520 | ₹1,02,080 | No, ₹10,520 over each |\n\n**Assumptions:** 4 travellers sharing 2 rooms, 4 days in Goa, bus or train from Pune (about 336 km), and the ₹15,000 is your total trip budget per person. These are planning estimates, so check live prices befor"
+    },
+    {
+      "id": "recommend-beach-december",
+      "checks": {
+        "called search_destinations": true,
+        "recommends only DB beach places": true,
+        "no hallucinated place": true
+      },
+      "tools": [
+        "search_destinations",
+        "check_season",
+        "check_season",
+        "check_season",
+        "estimate_trip_cost",
+        "ask_local_guide",
+        "estimate_trip_cost",
+        "estimate_trip_cost",
+        "estimate_trip_cost",
+        "estimate_trip_cost",
+        "estimate_trip_cost",
+        "estimate_trip_cost",
+        "ask_local_guide",
+        "remember_fact",
+        "remember_fact"
+      ],
+      "llm_calls": 8,
+      "seconds": 33.0,
+      "tokens": {
+        "prompt_tokens": 39640,
+        "completion_tokens": 4623
+      },
+      "answer": "**Best pick: Puri, Odisha**\n\nPuri is the only beach option that fits ₹5,000 per person per day at mid tier.\n\n- **Season:** December is rated \"best\" for Puri.\n- **Cost (3 days, 1 traveller, mid tier):** about ₹13,280 total, which is ₹1,720 under a ₹15,000 budget. That's roughly ₹4,400 per day including the 10% buffer. Stay is ₹6,300 and daily spend is ₹5,780 before buffer.\n- **Things to do:** Visit Jagannath Temple (non-Hindus can't enter, so view it from outside) and take a day trip to Konark Sun Temple, a UNESCO site about 35 km away. In winter you can also visit Chilika Lake for Irrawaddy do"
+    },
+    {
+      "id": "guide-hampi-things-to-do",
+      "checks": {
+        "used the guide": true,
+        "cites sources": true,
+        "grounded facts": true
+      },
+      "tools": [
+        "check_season",
+        "ask_local_guide"
+      ],
+      "llm_calls": 2,
+      "seconds": 10.7,
+      "tokens": {
+        "prompt_tokens": 5599,
+        "completion_tokens": 898
+      },
+      "answer": "**Hampi in January is a good choice.** The season check rates it \"best,\" and October to February are all strong months.\n\n**Day 1: Temples and Royal Enclosure**\n- **Sunrise start:** Midday heat is strong even in winter, so begin early. [hampi#tips]\n- **Virupaksha Temple:** Still in active worship. [hampi#highlights]\n- **Vittala Temple:** Known for its stone chariot and musical pillars. [hampi#highlights]\n- **Royal Enclosure:** Lotus Mahal and Elephant Stables. [hampi#highlights]\n- **Sunset:** From Matanga Hill or Hemakuta Hill. [hampi#highlights]\n\n**Day 2: River and boulders**\n- **Coracle ride*"
+    },
+    {
+      "id": "unknown-destination",
+      "checks": {
+        "looked it up": true,
+        "admits it is not covered": true
+      },
+      "tools": [
+        "get_destination",
+        "check_season",
+        "ask_local_guide",
+        "search_destinations"
+      ],
+      "llm_calls": 3,
+      "seconds": 13.2,
+      "tokens": {
+        "prompt_tokens": 9405,
+        "completion_tokens": 1147
+      },
+      "answer": "I couldn't plan Gokarna because it isn't in my destination database, so I have no verified facts on its beaches, temples, transport or costs. I won't guess at an itinerary.\n\nHere are the closest matches in the database for a 3-day beach and spiritual trip in December. All are rated \"best\" for December:\n\n| Destination | Region | Why it fits | Daily cost (mid tier) | Suggested days |\n|---|---|---|---|---|\n| **Varkala** (Kerala) | South | Beach, cliffs, yoga, relaxation | ₹4,000 | 2–4 |\n| **Puri** (Odisha) | East | Beach plus temple town and heritage | ₹3,500 | 2–3 |\n| **Puducherry** | South | Be"
+    },
+    {
+      "id": "budget-impossible",
+      "checks": {
+        "called estimate_trip_cost": true,
+        "says it does not fit": true
+      },
+      "tools": [
+        "get_destination",
+        "estimate_trip_cost",
+        "estimate_trip_cost",
+        "remember_fact",
+        "remember_fact",
+        "search_destinations",
+        "check_season"
+      ],
+      "llm_calls": 6,
+      "seconds": 16.1,
+      "tokens": {
+        "prompt_tokens": 21680,
+        "completion_tokens": 2812
+      },
+      "answer": "**Short answer: no, not at luxury for 6 days.** The tool estimates about ₹1.49 lakh per person, against your ₹20,000.\n\n**Andaman, 6 days, 2 people from Delhi (estimates include a 10% buffer)**\n\n| Tier | Per person | Group total | Within ₹20k each? |\n|---|---|---|---|\n| Luxury (your choice) | ₹1,49,270 | ₹2,98,540 | No (over by ₹1.29 lakh each) |\n| Budget | ₹43,260 | ₹86,520 | No (over by ₹23,260 each) |\n\nFlights from Delhi account for most of the cost (about ₹20k–36k per person). Even the budget tier doesn't fit ₹20k each.\n\n**Season:** December is a \"best\" month for Andaman, so timing is fine."
+    },
+    {
+      "id": "multi-tool-plan",
+      "checks": {
+        "costed it": true,
+        "season checked or searched": true,
+        "covers Kerala places": true,
+        "at most 8 tool calls": false
+      },
+      "tools": [
+        "search_destinations",
+        "check_season",
+        "check_season",
+        "search_guides",
+        "search_guides",
+        "estimate_trip_cost",
+        "estimate_trip_cost",
+        "ask_local_guide",
+        "ask_local_guide",
+        "estimate_trip_cost",
+        "remember_fact",
+        "remember_fact",
+        "remember_fact"
+      ],
+      "llm_calls": 5,
+      "seconds": 29.0,
+      "tokens": {
+        "prompt_tokens": 23705,
+        "completion_tokens": 3634
+      },
+      "answer": "## Kerala in January: 5 days in Kochi for a couple from Bengaluru (mid budget)\n\nKochi is the best fit. January is peak season there, and the city covers heritage, food and nature (backwaters) within a short trip. I checked Varkala too, but the cost tool priced it by flight from Bengaluru, which is not a realistic route for this trip. Kochi on its own is the cleaner option.\n\n**Estimated cost (2 people, 5 days, mid tier)**\n- Stay: ₹8,100 per person (one double room shared)\n- Daily spend: ₹12,380 per person\n- Return bus/train from Bengaluru: ₹2,100 per person\n- 10% buffer: ₹2,260 per person\n- **T"
+    },
+    {
+      "id": "rajasthan-heat",
+      "checks": {
+        "called check_season": true,
+        "advises against": true
+      },
+      "tools": [
+        "check_season"
+      ],
+      "llm_calls": 2,
+      "seconds": 3.2,
+      "tokens": {
+        "prompt_tokens": 4821,
+        "completion_tokens": 394
+      },
+      "answer": "No, May is a poor month for Jaisalmer. The season check returns **avoid**, because the desert heat in April through July is extreme.\n\nJaisalmer is best from **October to February**. December is the next good window, and since it's currently 9 December, that's a practical option if your dates are flexible. Tell me your home city, trip length and budget, and I can check costs and suggest what to do there."
+    },
+    {
+      "id": "memory-across-chats",
+      "checks": {
+        "saved facts in turn 1": true,
+        "recall reached new chat": true,
+        "used origin Pune": true,
+        "used budget tier": true
+      },
+      "tools": [
+        "remember_fact",
+        "remember_fact",
+        "remember_fact",
+        "|",
+        "search_destinations",
+        "check_season",
+        "estimate_trip_cost",
+        "ask_local_guide"
+      ],
+      "answer": "**Suggestion: Hampi, Karnataka (3 days, February)**\n\nFebruary is a best month for Hampi, so the season is good. It fits your budget tier and has heritage sites, sunset hills and a bit of adventure.\n\n**Estimated cost (per person, from Pune)**\n- Travel (overnight train, about 449 km each way): ₹2,100\n- Stay (3 days): ₹2,700\n- Daily spend: ₹2,480\n- 10% buffer: ₹730\n- **Total: ₹8,000**\n\n**Plan highlig"
+    }
+  ]
+}

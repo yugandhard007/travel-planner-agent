@@ -53,7 +53,25 @@ Both hybrid misses at k=4 found the right destination but a neighbouring section
 
 **Agent** (`evals/agent_eval.py`): 9 scenarios with rule-based checks on the tool trace and answer (season warnings, budget verdict matches the cost tool, no invented destinations, citations, memory carried into a new chat).
 
-AGENT_RESULTS_PLACEHOLDER
+Run on **Claude Haiku 5.5** (`claude-haiku-5-5`) through an OpenAI-compatible endpoint, which also shows the agent is provider-agnostic. Full trace and answers: [evals/results/agent.json](evals/results/agent.json).
+
+| Scenario | Checks | LLM calls | Time |
+|---|---|---|---|
+| Manali in July (season warning + alternative) | 3/3 | 2 | 3.8 s |
+| 4 friends from Pune, Goa, ₹15,000 each (cost + budget verdict) | 5/5 | 4 | 8.7 s |
+| Beach in December at ~₹5,000/day (no invented places) | 3/3 | 8 | 33.0 s |
+| Hampi, 2 days (grounded, cited guide answer) | 3/3 | 2 | 10.7 s |
+| Gokarna (not in the data: says so) | 2/2 | 3 | 13.2 s |
+| Andaman luxury on ₹20,000 (says it does not fit) | 2/2 | 6 | 16.1 s |
+| 5-day Kerala plan with costs and things to do | 3/4 | 5 | 29.0 s |
+| Jaisalmer in May (heat warning) | 2/2 | 2 | 3.2 s |
+| Preferences remembered in a brand-new chat | 4/4 | | |
+
+**27 of 28 checks pass (96%); 8 of 9 scenarios pass fully.** The retrieval and recommender numbers above were reproduced exactly on the same run.
+
+What the run taught me:
+- The one failure is efficiency, not correctness: the Kerala plan used 13 tool calls against a budget of 8. Open-ended requests make the model re-price several variants.
+- The model saves preferences more eagerly than intended (`remember_fact` in 4 of 8 single-turn scenarios, often storing one-off trip details as lasting preferences). Next step: only save facts the user states about themselves, and add a check for it.
 
 ## Run it
 
@@ -112,6 +130,7 @@ tests/
 - 30 destinations; adding one is a CSV row plus a guide file.
 - The guide sub-agent runs in-process. Serving it as its own A2A service is the natural next step if another team owned it.
 - Agent checks are rule-based; adding an LLM-as-judge for itinerary quality would complement them.
+- Tighten tool use on open-ended requests (cap re-pricing, cache identical tool calls) and make memory writes stricter, per the agent eval findings.
 
 ## License
 
