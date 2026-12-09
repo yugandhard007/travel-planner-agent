@@ -1,0 +1,31 @@
+id,name,state,region,lat,lon,tags,best_months,avoid_months,cost_budget_inr,cost_mid_inr,cost_luxury_inr,min_days,max_days,nearest_airport,base_from_airport_hrs
+goa,Goa,Goa,West,15.4909,73.8278,beach|nightlife|food|heritage|relaxation,11|12|1|2|3,6|7|8,2500,6000,15000,3,6,GOI/GOX,0.5
+jaipur,Jaipur,Rajasthan,North,26.9124,75.7873,heritage|forts|shopping|food|culture,10|11|12|1|2|3,5|6,2000,5000,14000,2,3,JAI,0.5
+udaipur,Udaipur,Rajasthan,North,24.5854,73.7125,heritage|lakes|romantic|culture,9|10|11|12|1|2|3,4|5|6,2200,5500,18000,2,3,UDR,0.5
+jaisalmer,Jaisalmer,Rajasthan,North,26.9157,70.9083,desert|forts|heritage|adventure,10|11|12|1|2,4|5|6|7,2000,4500,12000,2,3,JSA,0.3
+rishikesh,Rishikesh,Uttarakhand,North,30.0869,78.2676,adventure|spiritual|yoga|rafting|mountains,9|10|11|3|4|5,7|8,1500,3500,9000,2,4,DED,1
+manali,Manali,Himachal Pradesh,North,32.2432,77.1892,mountains|adventure|snow|trekking,3|4|5|6|10|11|12,7|8,1800,4500,11000,3,5,KUU,1.5
+shimla,Shimla,Himachal Pradesh,North,31.1048,77.1734,mountains|colonial|family|snow,3|4|5|6|10|11|12,7|8,1800,4500,10000,2,3,SLV/IXC,3
+leh,Leh,Ladakh,North,34.1526,77.5771,mountains|adventure|monasteries|roadtrip|photography,5|6|7|8|9,12|1|2,2500,5500,12000,5,8,IXL,0.2
+varanasi,Varanasi,Uttar Pradesh,North,25.3176,82.9739,spiritual|heritage|culture|food,10|11|12|1|2|3,5|6,1500,3500,9000,2,3,VNS,1
+agra,Agra,Uttar Pradesh,North,27.1767,78.0081,heritage|monuments|history,10|11|12|1|2|3,5|6,1800,4500,13000,1,2,AGR,0.5
+amritsar,Amritsar,Punjab,North,31.634,74.8723,spiritual|food|history|culture,10|11|12|1|2|3,5|6,1500,3500,9000,1,2,ATQ,0.4
+darjeeling,Darjeeling,West Bengal,East,27.041,88.2663,mountains|tea|colonial|views,3|4|5|10|11,7|8,1800,4000,10000,2,4,IXB,3
+gangtok,Gangtok,Sikkim,East,27.3389,88.6065,mountains|monasteries|nature|snow,3|4|5|10|11|12,7|8,2000,4500,10000,3,5,PYG/IXB,4
+shillong,Shillong,Meghalaya,East,25.5788,91.8933,nature|waterfalls|caves|music,10|11|12|1|2|3|4,6|7,1800,4000,9000,3,5,SHL/GAU,3
+kolkata,Kolkata,West Bengal,East,22.5726,88.3639,culture|food|heritage|city|art,11|12|1|2,5|6|7,1800,4000,11000,2,3,CCU,0.7
+puri,Puri,Odisha,East,19.8135,85.8312,beach|spiritual|heritage,10|11|12|1|2|3,5|6|7,1500,3500,8000,2,3,BBI,1.5
+andaman,Andaman (Port Blair & Havelock),Andaman and Nicobar Islands,Islands,11.6234,92.7265,beach|diving|snorkeling|islands|nature,11|12|1|2|3|4,6|7|8|9,3500,8000,18000,4,7,IXZ,0.3
+munnar,Munnar,Kerala,South,10.0889,77.0595,mountains|tea|nature|romantic,9|10|11|12|1|2|3,6|7,1800,4500,11000,2,3,COK,4
+alleppey,Alleppey (Alappuzha),Kerala,South,9.4981,76.3388,backwaters|houseboat|relaxation|nature,9|10|11|12|1|2|3,6|7,2000,6000,14000,1,2,COK,1.5
+kochi,Kochi,Kerala,South,9.9312,76.2673,heritage|food|culture|city,10|11|12|1|2|3,6|7,1800,4500,11000,2,3,COK,1
+varkala,Varkala,Kerala,South,8.7379,76.7163,beach|cliffs|yoga|relaxation,10|11|12|1|2|3,6|7,1800,4000,9000,2,4,TRV,1.2
+hampi,Hampi,Karnataka,South,15.335,76.46,heritage|ruins|bouldering|history,10|11|12|1|2,4|5,1500,3500,9000,2,3,VDY/HBX,1
+coorg,Coorg (Kodagu),Karnataka,South,12.3375,75.8069,coffee|nature|trekking|waterfalls,10|11|12|1|2|3,6|7,2000,5000,13000,2,3,IXE/BLR,4
+mysuru,Mysuru,Karnataka,South,12.2958,76.6394,heritage|palaces|culture|family,10|11|12|1|2,4|5,1600,4000,10000,1,2,MYQ/BLR,3
+pondicherry,Puducherry,Puducherry,South,11.9416,79.8083,beach|french-quarter|food|relaxation|cycling,12|1|2|3,5|6|11,1800,4500,10000,2,3,MAA,3
+ooty,Ooty,Tamil Nadu,South,11.4102,76.695,mountains|toy-train|family|nature,3|4|5|6|10|11,7|8,1800,4000,9000,2,3,CJB,3
+madurai,Madurai,Tamil Nadu,South,9.9252,78.1198,temples|heritage|food|culture,10|11|12|1|2|3,4|5,1500,3500,8000,1,2,IXM,0.3
+mumbai,Mumbai,Maharashtra,West,19.076,72.8777,city|food|nightlife|film|heritage,11|12|1|2,6|7|8,2500,6000,18000,2,3,BOM,1
+lonavala,Lonavala,Maharashtra,West,18.7546,73.4062,monsoon|hills|weekend|trekking,6|7|8|9|10|11|12|1|2,4|5,1800,4500,11000,1,2,PNQ/BOM,1.5
+rann-of-kutch,Rann of Kutch,Gujarat,West,23.7337,69.8597,desert|festival|culture|photography,11|12|1|2,5|6|7|8|9,2500,6000,14000,2,3,BHJ,2

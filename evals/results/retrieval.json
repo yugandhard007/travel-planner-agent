@@ -1,0 +1,110 @@
+{
+  "metrics": {
+    "keyword": {
+      "n": 40,
+      "hit@1": 0.775,
+      "hit@4": 0.95,
+      "mrr@10": 0.848,
+      "dest@1": 0.925
+    },
+    "dense": {
+      "n": 40,
+      "hit@1": 0.8,
+      "hit@4": 0.925,
+      "mrr@10": 0.846,
+      "dest@1": 0.9
+    },
+    "hybrid": {
+      "n": 40,
+      "hit@1": 0.775,
+      "hit@4": 0.95,
+      "mrr@10": 0.858,
+      "dest@1": 0.95
+    }
+  },
+  "misses": {
+    "keyword": [
+      {
+        "q": "Where do I get a permit to visit the white salt desert?",
+        "expect": [
+          "rann-of-kutch:getting-around"
+        ],
+        "top3": [
+          "rann-of-kutch:overview",
+          "jaisalmer:tips",
+          "rann-of-kutch:tips"
+        ]
+      },
+      {
+        "q": "Is it okay to swim at Goa beaches during the rainy season?",
+        "expect": [
+          "goa:tips"
+        ],
+        "top3": [
+          "goa:overview",
+          "puri:tips",
+          "rann-of-kutch:tips"
+        ]
+      }
+    ],
+    "dense": [
+      {
+        "q": "Where can I do a guided walk in Asia's largest informal settlement?",
+        "expect": [
+          "mumbai:highlights"
+        ],
+        "top3": [
+          "kochi:tips",
+          "varkala:highlights",
+          "shillong:getting-around"
+        ]
+      },
+      {
+        "q": "Which hill station near Pune and Mumbai has Buddhist rock-cut caves?",
+        "expect": [
+          "lonavala:highlights"
+        ],
+        "top3": [
+          "lonavala:overview",
+          "mumbai:highlights",
+          "lonavala:getting-around"
+        ]
+      },
+      {
+        "q": "Where is the clear river near the Bangladesh border with boats that look like they float on glass?",
+        "expect": [
+          "shillong:highlights"
+        ],
+        "top3": [
+          "varkala:highlights",
+          "rishikesh:highlights",
+          "alleppey:highlights"
+        ]
+      }
+    ],
+    "hybrid": [
+      {
+        "q": "Where do I get a permit to visit the white salt desert?",
+        "expect": [
+          "rann-of-kutch:getting-around"
+        ],
+        "top3": [
+          "rann-of-kutch:overview",
+          "jaisalmer:tips",
+          "gangtok:tips"
+        ]
+      },
+      {
+        "q": "Which hill station near Pune and Mumbai has Buddhist rock-cut caves?",
+        "expect": [
+          "lonavala:highlights"
+        ],
+        "top3": [
+          "lonavala:overview",
+          "lonavala:getting-around",
+          "mumbai:highlights"
+        ]
+      }
+    ]
+  }
+}

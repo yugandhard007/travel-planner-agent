@@ -1,0 +1,116 @@
+{
+  "constraints": {
+    "queries": 500,
+    "results_checked": 391,
+    "empty_result_queries": 326,
+    "violations": 0,
+    "violation_examples": []
+  },
+  "labelled": {
+    "cases": 12,
+    "precision@3": 1.0,
+    "hit@3": 1.0,
+    "rows": [
+      {
+        "ask": "beach in December, mid budget",
+        "top3": [
+          "puri",
+          "varkala",
+          "pondicherry"
+        ],
+        "precision@3": 1.0
+      },
+      {
+        "ask": "mountains in May",
+        "top3": [
+          "rishikesh",
+          "darjeeling",
+          "ooty"
+        ],
+        "precision@3": 1.0
+      },
+      {
+        "ask": "heritage in January, budget tier under 2000/day",
+        "top3": [
+          "hampi",
+          "madurai",
+          "puri"
+        ],
+        "precision@3": 1.0
+      },
+      {
+        "ask": "adventure in July",
+        "top3": [
+          "leh"
+        ],
+        "precision@3": 1.0
+      },
+      {
+        "ask": "spiritual trip in February",
+        "top3": [
+          "amritsar",
+          "puri",
+          "varanasi"
+        ],
+        "precision@3": 1.0
+      },
+      {
+        "ask": "South India nature in October, 3 days",
+        "top3": [
+          "ooty",
+          "munnar",
+          "coorg"
+        ],
+        "precision@3": 1.0
+      },
+      {
+        "ask": "monsoon weekend near Pune/Mumbai",
+        "top3": [
+          "lonavala"
+        ],
+        "precision@3": 1.0
+      },
+      {
+        "ask": "food city in November",
+        "top3": [
+          "amritsar",
+          "madurai",
+          "varanasi"
+        ],
+        "precision@3": 1.0
+      },
+      {
+        "ask": "snow in December",
+        "top3": [
+          "gangtok",
+          "manali",
+          "shimla"
+        ],
+        "precision@3": 1.0
+      },
+      {
+        "ask": "desert in December",
+        "top3": [
+          "jaisalmer",
+          "rann-of-kutch"
+        ],
+        "precision@3": 1.0
+      },
+      {
+        "ask": "East India mountains in April",
+        "top3": [
+          "darjeeling",
+          "gangtok"
+        ],
+        "precision@3": 1.0
+      },
+      {
+        "ask": "islands diving in March",
+        "top3": [
+          "andaman"
+        ],
+        "precision@3": 1.0
+      }
+    ]
+  }
+}
