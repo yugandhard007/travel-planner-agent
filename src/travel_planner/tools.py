@@ -130,7 +130,7 @@ class Toolbox:
         if origin and origin.strip().lower() not in costs.ORIGINS:
             est["warning"] = f"origin '{origin}' unknown; return travel not included. Known: {sorted(set(costs.ORIGINS))}"
         est["return_travel_included"] = est.get("distance_km") is not None
-        est["nights"] = max(days - 1, 1)
+        est["nights"] = days - 1
         if not origin:
             est["warning"] = "Return travel excluded. Supply a departure city for a fuller estimate."
         if budget_per_person is not None:
