@@ -86,9 +86,9 @@ def estimate(
     days = max(1, int(days))
     travellers = max(1, int(travellers))
     tier = tier if tier in dest.cost else "mid"
-    nights = max(days - 1, 1)
+    nights = days - 1
     all_in = dest.cost[tier]
-    rooms = math.ceil(travellers / 2)
+    rooms = math.ceil(travellers / 2) if nights else 0
     room_rate = all_in * STAY_SHARE * 2  # a twin room shared by two
     stay = rooms * room_rate * nights / travellers
     daily = all_in * (1 - STAY_SHARE) * days
