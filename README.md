@@ -33,6 +33,10 @@ The planner accepts one quote per accommodation type and includes an allowance f
 
 Provider tests use simulated responses. Run `python -m pytest -q` after installing development dependencies. Manual estimates and quotes remain available without network access.
 
+## Web chat privacy
+
+Each Streamlit session has its own in-memory database. **New chat** keeps preferences, trip records and standing rules in that session. **Forget me** clears them and the current conversation. A fresh session starts empty. There is no account login or cross-device history. The web app no longer reads earlier on-disk profiles, which remain on the host. The local CLI still uses persistent profiles. Clearing chat does not delete records retained by external providers.
+
 ## What it shows
 
 | Capability | How |
@@ -42,10 +46,10 @@ Provider tests use simulated responses. Run `python -m pytest -q` after installi
 | Tools | 9 typed tools; all prices, seasons and arithmetic are deterministic Python, never the model |
 | Agent | Plain tool-calling loop over any OpenAI-compatible API, step limit, full tool trace |
 | Multi-agent | A local-guide sub-agent with a single retrieval tool keeps "what to do" answers grounded |
-| Memory | Short-term chat window plus long-term SQLite memory: profile facts, trip history, standing rules |
+| Memory | Session-only web memory and persistent local CLI profiles |
 | MCP | MCP server with 5 tools, 3 resources and a `plan_trip` prompt (stdio) |
 | UI | Streamlit chat with an expandable tool trace, and an offline Explore tab |
-| Quality | 28 pytest tests (scripted LLM, no network), retrieval and recommender evals, rule-based agent eval |
+| Quality | 29 pytest tests (scripted LLM, no network), retrieval and recommender evals, rule-based agent eval |
 
 ## Architecture
 
