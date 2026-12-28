@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 
 from mcp.server.mcpserver import MCPServer
+from mcp.types import ToolAnnotations
 
 from .config import get_settings
 from .db import DestinationStore
@@ -34,7 +35,9 @@ def tb() -> Toolbox:
     return _tb
 
 
-@server.tool()
+@server.tool(annotations=ToolAnnotations(
+    readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False,
+))
 def search_destinations(month: str | None = None, interests: list[str] | None = None, region: str | None = None,
                         tier: str = "mid", max_daily_budget_inr: int | None = None, days: int | None = None,
                         limit: int = 5) -> dict:
@@ -42,26 +45,34 @@ def search_destinations(month: str | None = None, interests: list[str] | None = 
     return tb().search_destinations(month, interests, region, tier, max_daily_budget_inr, days, None, limit)
 
 
-@server.tool()
+@server.tool(annotations=ToolAnnotations(
+    readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False,
+))
 def get_destination(name: str) -> dict:
     """Facts for one destination: tags, best/avoid months, daily cost by tier, recommended days."""
     return tb().get_destination(name)
 
 
-@server.tool()
+@server.tool(annotations=ToolAnnotations(
+    readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False,
+))
 def check_season(destination: str, month: str) -> dict:
     """Is this month a good time to visit? best / ok / avoid, with alternatives."""
     return tb().check_season(destination, month)
 
 
-@server.tool()
+@server.tool(annotations=ToolAnnotations(
+    readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False,
+))
 def estimate_trip_cost(destination: str, days: int, travellers: int = 2, tier: str = "mid",
                        origin: str | None = None, budget_per_person: int | None = None) -> dict:
     """Per-person and group cost estimate in INR with a budget check."""
     return tb().estimate_trip_cost(destination, days, travellers, tier, origin, budget_per_person)
 
 
-@server.tool()
+@server.tool(annotations=ToolAnnotations(
+    readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False,
+))
 def search_guides(query: str, destination: str | None = None, k: int = 4) -> dict:
     """Semantic search over destination guides (things to do, food, tips). Returns passages with source ids."""
     return tb().search_guides(query, destination, None, k)
