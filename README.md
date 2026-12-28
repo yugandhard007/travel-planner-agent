@@ -1,5 +1,7 @@
 # Travel Planner Agent
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/yugandhard007-travel-planner-agent-gvs3uw?v=72ee1eb3fb3dcf3804d4f56ea3efac4a)](https://m8ven.ai/mcp/yugandhard007-travel-planner-agent-gvs3uw?s=readme)
+
 A tool-calling AI agent that plans trips within India. It recommends destinations for a month, interests and budget, checks the season, prices the trip for a group from their home city, suggests what to do with cited sources, and remembers each user's preferences across chats. The same tools are served over **MCP**, so Claude Desktop, Cursor or any MCP client can use them.
 
 ![Demo: group trip pricing, season warnings, long-term memory and the offline Explore tab, live on Claude Haiku 5.5](docs/demo.gif)
