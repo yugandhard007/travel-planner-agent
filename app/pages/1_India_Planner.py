@@ -1,7 +1,9 @@
 """Run with streamlit run app/pages/1_India_Planner.py or use the app sidebar."""
 import re
 from math import ceil
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+import json
+from travel_planner import live
 
 import streamlit as st
 
@@ -74,6 +76,27 @@ guide = (get_settings().guides_dir / f"{dest.id}.md").read_text(encoding="utf-8"
 sections = dict(part.strip().split("\n", 1) for part in guide.split("## ")[1:])
 st.header(f"{dest.name}, {dest.state}")
 st.write(sections["Overview"])
+trip_key = (dest.id, start, days)
+links = live.maps(dest, origin)
+st.markdown("Google Maps · " + " · ".join(f"[{k}]({v})" for k, v in links.items()))
+st.caption("Map links open external searches. Directions may include road segments only.")
+weather = []
+today = datetime.now(live.IST).date()
+st.subheader("Forecast for your dates")
+if start > today + timedelta(days=15) or dates[-1] < today:
+    st.info("Outside the 16-day forecast window. The seasonal guidance below is historical, not a forecast.")
+else:
+    st.caption("Sends the destination coordinates to Open-Meteo. Free endpoint for non-commercial use only. Commercial hosts must configure OPEN_METEO_API_KEY.")
+    weather = live.lookup(st, "weather_snapshot", trip_key, st.button("Check forecast"),
+                          lambda: live.forecast(dest, dates), 60)
+    if weather is not None:
+        st.markdown("[Weather data by Open-Meteo](https://open-meteo.com/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)")
+        if weather:
+            st.dataframe(weather, hide_index=True)
+        if len(weather) < days:
+            st.info(f"Forecast available for {len(weather)} of {days} days. No values are assumed for missing dates.")
+    weather = weather or []
+
 season = " · ".join(dict.fromkeys(f"{d:%B}: {dest.season(d.month)}" for d in dates))
 st.write(season)
 warnings = []
@@ -123,6 +146,35 @@ fixed = daily + q.travel_per_person * party + allowance
 room_cap = int(budget / 1.10 - fixed)
 lines.extend(["## Stay comparison", f"{group} · {privacy} · {', '.join(interests)}", profiles[group][1],
               f"Extra activities ₹{allowance:,} · 10% reserve included in comparisons"])
+partner_notes = ""
+if nights:
+    with st.expander("Live availability · Booking.com"):
+        if not live.enabled():
+            st.info("Partner access is not configured. Use the platform links and quote comparison instead.")
+        else:
+            st.caption("India-based desktop search for adults only, within 10 km of the destination centre. Shares dates, coordinates and occupancy. Confirm bed layout, cancellation and final fees on Booking.com. Links may earn affiliate commission.")
+            rooms = st.number_input("Rooms requested", 1, party, party if privacy == "Own room" else ceil(party/2))
+            approved = st.checkbox("All guests are adults and I am booking from India", key=f"adults-{party}-{group}")
+            search_id = (trip_key, party, rooms)
+            if approved:
+                results = live.lookup(st, "stay_snapshot", search_id, st.button("Find available stays"),
+                                      lambda: live.stays(dest, dates, party, rooms), 10)
+                if results == []:
+                    st.info("No usable INR quotes returned. Check the booking platform directly.")
+                if results:
+                    st.caption("Up to five lowest totals in the first ten results. The trip calculation adds your daily costs, return estimate if selected, extras and 10% reserve.")
+                    for offer in results:
+                        full = ceil((fixed + offer["total"]) * 1.10 - 1e-7)
+                        st.text(f"{offer['name']} · stay ₹{offer['total']:,.2f} · trip ₹{full:,} · balance ₹{budget-full:+,}")
+                        st.link_button("Check property " + str(offer["id"]), offer["url"])
+                    selected = st.selectbox("Check review themes", results, format_func=lambda o: o["name"])
+                    review_id = (search_id, selected["id"])
+                    notes = live.lookup(st, "review_snapshot", review_id, st.button("Check guest feedback"),
+                                        lambda: live.review_signals(selected["id"]), 10)
+                    if notes is not None:
+                        st.caption(f"{len(notes)} English comments with concerns in this sample. Keyword matches are prompts to check, not verified conditions.")
+                        partner_notes = " ".join(notes)
+
 if nights:
     st.write(f"**Compare {choice} first.** {room_options[choice][2]}")
     if room_cap <= 0:
@@ -191,7 +243,7 @@ for heading in ("Getting around", "Food", "Tips"):
     st.write(sections[heading])
     lines.extend(["## " + heading, sections[heading]])
 st.subheader("4 · What to carry")
-st.caption("Optional: paste short, non-sensitive notes. Suggestions use keyword matching, not a live review feed. Raw notes stay out of the download.")
+st.caption("Optional: paste short, non-sensitive notes. Suggestions use keyword matching, separate from optional partner feedback. Raw notes stay out of the download.")
 reviews = st.text_area("Recent reviews of the place you are considering", key="review"+dest.id)
 history = st.text_area("Lessons from previous trips, e.g. noisy dorm, wet clothes, weak Wi-Fi")
 packing = {"ID, booking details, charger and reusable bottle": "Essentials"}
@@ -215,7 +267,31 @@ signals = {
     "towel": "Travel towel",
     "socket|charging|power cut": "Power bank and charging cable",
 }
-for label, notes in [("Your review excerpts", reviews), ("Your trip history", history)]:
+with st.expander("Remember packing preferences across trips"):
+    st.caption("Choose recurring concerns. Save the file on your device and import it on your next trip. No names or review text are saved.")
+    uploaded = st.file_uploader("Import preferences", type=["json"])
+    saved = []
+    if uploaded is not None:
+        try:
+            if uploaded.size > 4096:
+                raise ValueError
+            choices = json.loads(uploaded.getvalue())
+            if not isinstance(choices, list) or not all(isinstance(x, str) and x in signals.values() for x in choices):
+                raise ValueError
+            saved = sorted(set(choices))
+        except (ValueError, RecursionError):
+            st.warning("Choose a small JSON preferences file exported by this planner.")
+    recurring = st.multiselect("Always pack", list(signals.values()), default=saved, key="recurring"+str(saved))
+    st.download_button("Save preferences", json.dumps(recurring), "packing-preferences.json", "application/json")
+    for item in recurring:
+        packing[item] = "Saved preference"
+if any(row["Peak rain chance %"] >= 50 for row in weather):
+    packing["Rain cover and spare dry bag"] = "Open-Meteo · peak rain probability at least 50% on a forecast day"
+if any(row["Low °C"] < 12 for row in weather):
+    packing["Warm layer"] = "Open-Meteo · forecast low below 12°C"
+if weather:
+    lines.append("Weather-based suggestions from [Open-Meteo](https://open-meteo.com/) · CC BY 4.0 · refresh before departure")
+for label, notes in [("Booking.com guest feedback", partner_notes), ("Your review excerpts", reviews), ("Your trip history", history)]:
     for pattern, item in signals.items():
         if re.search(pattern, notes, re.I):
             packing[item] = label + " · check whether this still applies"
