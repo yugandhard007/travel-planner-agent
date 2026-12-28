@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 
 import streamlit as st
 
@@ -28,10 +29,17 @@ def resources():
 
 store, index = resources()
 
+# Keep private data out of the shared resource cache and the CLI database.
+if "chat_memory" not in st.session_state:
+    st.session_state.pop("agent", None)
+    st.session_state.pop("agent_user", None)
+    st.session_state["msgs"] = []
+    st.session_state["chat_memory"] = Memory(db_path=Path(":memory:"))
+memory = st.session_state["chat_memory"]
+
 with st.sidebar:
     st.header("Travel Planner Agent")
-    user = st.text_input("User id (memory is per user)", value="demo")
-    memory = Memory(user)
+    st.caption("Chat memory lasts only in this session. New chat keeps preferences. Forget me clears chat and memory.")
     st.subheader("What I remember")
     st.caption(memory.recall() or "Nothing yet. Tell me your home city, budget or diet.")
     c1, c2 = st.columns(2)
@@ -41,6 +49,7 @@ with st.sidebar:
     if c2.button("Forget me"):
         memory.clear()
         st.session_state.pop("agent", None)
+        st.session_state["msgs"] = []
         st.rerun()
     st.divider()
     st.caption(f"{len(store.all())} destinations · {index.col.count()} guide chunks · hybrid retrieval")
@@ -54,12 +63,8 @@ with chat_tab:
     else:
         from travel_planner.agent import TravelAgent
 
-        if st.session_state.get("agent_user") != user:
-            st.session_state.pop("agent", None)
-            st.session_state["msgs"] = []
         if "agent" not in st.session_state:
             st.session_state["agent"] = TravelAgent(store=store, index=index, memory=memory)
-            st.session_state["agent_user"] = user
             st.session_state.setdefault("msgs", [])
         for m in st.session_state["msgs"]:
             with st.chat_message(m["role"]):
