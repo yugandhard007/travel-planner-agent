@@ -118,10 +118,25 @@ class Toolbox:
         d = self.store.get(destination)
         if not d:
             return {"error": f"'{destination}' is not in the database"}
+        for field, value in (("days", days), ("travellers", travellers), ("budget_per_person", budget_per_person)):
+            if field == "budget_per_person" and value is None:
+                continue
+            if type(value) is not int or value < 1:
+                return {"error": f"{field} must be a positive whole number."}
+        if tier not in TIERS:
+            return {"error": f"Choose a tier from {list(TIERS)}."}
         est = costs.estimate(d, days=days, travellers=travellers, tier=tier, origin=origin,
                              budget_per_person=int(budget_per_person) if budget_per_person else None).to_dict()
         if origin and origin.strip().lower() not in costs.ORIGINS:
             est["warning"] = f"origin '{origin}' unknown; return travel not included. Known: {sorted(set(costs.ORIGINS))}"
+        est["return_travel_included"] = est.get("distance_km") is not None
+        est["nights"] = max(days - 1, 1)
+        if not origin:
+            est["warning"] = "Return travel excluded. Supply a departure city for a fuller estimate."
+        if budget_per_person is not None:
+            est["group_budget_inr"] = budget_per_person * travellers
+            est["group_balance_inr"] = est["group_budget_inr"] - est["total_group"]
+            est["budget_scope"] = "including return travel" if est["return_travel_included"] else "excluding return travel"
         est["currency"] = "INR"
         est["note"] = "Planning estimate incl. 10% buffer; check live prices before booking."
         return est
