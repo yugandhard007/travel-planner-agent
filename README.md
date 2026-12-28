@@ -22,7 +22,16 @@ Try four friends travelling for three days. Choose adventure or downtime, enter 
 
 Compare a dorm bed, lodge room and whole home using the same dates and occupancy. For four people over two nights, ₹900 per bed costs ₹7,200, two ₹1,500 twin rooms cost ₹6,000 and a ₹2,800 home costs ₹5,600. These are illustrative prices. Use final checkout totals including mandatory fees. Confirm capacity, cancellation and transport before choosing.
 
-The planner accepts one quote per accommodation type and includes an allowance for extra activities and a 10% reserve. It does not retrieve live inventory. Review examples cover selected properties. Optional review excerpts and personal trip notes trigger keyword-based packing suggestions. The downloaded Markdown brief omits those raw notes. Check opening times, weather and permits separately.
+The planner accepts one quote per accommodation type and includes an allowance for extra activities and a 10% reserve. Live inventory is optional and requires Booking.com partner access. Review examples cover selected properties. Optional review excerpts and personal trip notes trigger keyword-based packing suggestions. The downloaded Markdown brief omits those raw notes. Check opening times, weather and permits separately.
+
+### Optional live data in India Planner
+
+- **Forecast** — Click Check forecast to send destination coordinates to [Open-Meteo](https://open-meteo.com/). Only returned dates within the 16-day window are shown. The maximum rain probability and low temperature can add packing suggestions. Snapshots expire after 60 minutes. The [free service](https://open-meteo.com/en/terms) is for non-commercial use only. Configure `OPEN_METEO_API_KEY` for the commercial customer endpoint before commercial use.
+- **Maps** — Open Google Maps searches for stays, food and activities. Selecting a departure city also provides directions. These links do not estimate live travel time in the app.
+- **Stays and guest feedback** — Set `BOOKING_API_KEY` and `BOOKING_AFFILIATE_ID` in the server environment using [authorised Demand API credentials](https://developers.booking.com/demand/docs/getting-started/prerequisites). Restart Streamlit. Never commit secrets. Choose an overnight trip, open Live availability, confirm eligibility and request quotes. The 3.2 integration supports India-based desktop searches for adults and sends the dates, occupancy and destination coordinates. It compares up to five INR totals from the first ten results within 10 km, with optional English guest feedback if permitted. Rates and review snapshots expire after ten minutes. Check occupancy and final fees on the property page. No reservations are made. Partner links may earn commission.
+- **Personal preferences** — Export a JSON list of recurring packing items and import it on another trip. Personal notes and review excerpts are excluded from that file. Provider requests do not include those notes.
+
+Provider tests use simulated responses. Run `python -m pytest -q` after installing development dependencies. Manual estimates and quotes remain available without network access.
 
 ## What it shows
 
@@ -36,7 +45,7 @@ The planner accepts one quote per accommodation type and includes an allowance f
 | Memory | Short-term chat window plus long-term SQLite memory: profile facts, trip history, standing rules |
 | MCP | MCP server with 5 tools, 3 resources and a `plan_trip` prompt (stdio) |
 | UI | Streamlit chat with an expandable tool trace, and an offline Explore tab |
-| Quality | 23 pytest tests (scripted LLM, no network), retrieval and recommender evals, rule-based agent eval |
+| Quality | 28 pytest tests (scripted LLM, no network), retrieval and recommender evals, rule-based agent eval |
 
 ## Architecture
 
