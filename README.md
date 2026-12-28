@@ -10,6 +10,20 @@ A tool-calling AI agent that plans trips within India. It recommends destination
 
 ![Explore tab](docs/explore_tab.png)
 
+## Plan a trip without an API key
+
+After setup, choose **India Planner** in the Streamlit sidebar or run
+
+```bash
+streamlit run app/pages/1_India_Planner.py
+```
+
+Try four friends travelling for three days. Choose adventure or downtime, enter the group budget and departure city, then compare destinations. The shortlist uses seasonal guidance, interests, trip length and a twin-share budget estimate. It excludes destinations marked avoid for any part of the trip.
+
+Compare a dorm bed, lodge room and whole home using the same dates and occupancy. For four people over two nights, ₹900 per bed costs ₹7,200, two ₹1,500 twin rooms cost ₹6,000 and a ₹2,800 home costs ₹5,600. These are illustrative prices. Use final checkout totals including mandatory fees. Confirm capacity, cancellation and transport before choosing.
+
+The planner accepts one quote per accommodation type and includes an allowance for extra activities and a 10% reserve. It does not retrieve live inventory. Review examples cover selected properties. Optional review excerpts and personal trip notes trigger keyword-based packing suggestions. The downloaded Markdown brief omits those raw notes. Check opening times, weather and permits separately.
+
 ## What it shows
 
 | Capability | How |
@@ -22,7 +36,7 @@ A tool-calling AI agent that plans trips within India. It recommends destination
 | Memory | Short-term chat window plus long-term SQLite memory: profile facts, trip history, standing rules |
 | MCP | MCP server with 5 tools, 3 resources and a `plan_trip` prompt (stdio) |
 | UI | Streamlit chat with an expandable tool trace, and an offline Explore tab |
-| Quality | 16 pytest tests (scripted LLM, no network), retrieval and recommender evals, rule-based agent eval |
+| Quality | 23 pytest tests (scripted LLM, no network), retrieval and recommender evals, rule-based agent eval |
 
 ## Architecture
 
